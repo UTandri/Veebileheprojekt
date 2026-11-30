@@ -1,14 +1,24 @@
+// Konstandid konfigureerimiseks
+
+// nii palju suumivad graafikute all olevad nupud sisse/välja
 const suumimistegur = 1.3;
+
 const algne_suum = 30.0;
 
+// osad graafikud on vaikimisi sisse suumitud
 const suurendatud_niheX = -450;
 const suurendatud_niheY = 0;
 const suurendatud_suum = 500;
 
+
+
+
+// Seame lõuendite kontekstid ja algsed vaated
+
 const lõuendid = document.querySelectorAll(".lhospitalgraafik");
 
 function seaAlgneVaade(lõuend) {
-    if (lõuend.indeks == 2 || lõuend.indeks == 3) {
+    if (lõuend.indeks == 2 || lõuend.indeks == 3 || lõuend.indeks == 4) {
         lõuend.suum = suurendatud_suum;
         lõuend.niheX = suurendatud_niheX;
         lõuend.niheY = suurendatud_niheY;
@@ -19,14 +29,18 @@ function seaAlgneVaade(lõuend) {
     }
 }
 
-
 for (var i = 0; i < lõuendid.length; i++) {
     lõuendid[i].kontekst = lõuendid[i].getContext("2d");
     lõuendid[i].indeks = i;
-
     seaAlgneVaade(lõuendid[i]);
 }
 
+
+
+
+// Suumimise abifunktsioonid
+
+// suumib sisse ja joonistab lõuendi ümber
 function suumi(tegur, lõuend) {
     // korrutame nihet ka suumimisteguriga, et lõuendi keskkoht jääks paigale
     lõuend.suum *= tegur;
@@ -35,6 +49,8 @@ function suumi(tegur, lõuend) {
     joonista(lõuend);
 }
 
+// tagasikutsed lõuendite all olevatele nuppudele
+// iga nupu attribuut "data-graafiku-number" määrab, mis lõuendit see mõjutab
 function suumiSisse(e) {
     indeks = e.target.dataset.graafikuNumber.toString();
     suumi(suumimistegur, lõuendid[indeks]);
@@ -49,6 +65,10 @@ function lähtestaVaade(e) {
     joonista(lõuendid[indeks]);
 }
 
+
+
+
+// Lohistamine ja rullikuga suumimine
 
 let tõmbame = false;
 let hiireViimaneX = 0;
@@ -99,7 +119,10 @@ for (var i = 0; i < lõuendid.length; i++) {
 }
 
 
-// f(x) funktsioon, mida tahame joonistada
+
+
+// Matemaatilised funktsioonid, mida tahame joonistada
+
 function f(x) {
     return (3 * Math.log(x)) / (1 - x*x);
 }
@@ -112,9 +135,18 @@ function üksmiinusxruudus(x) {
     return 1 - x*x;
 }
 
-function kolmx(x) {
+function k1h(x) {
     return 3 * x - 3;
 }
+
+function k2h(x) {
+    return -2 * x + 2;
+}
+
+
+
+
+// Abifunktsioonid koordinaatide teisendamiseks
 
 // lõuend joonistab kõige teravamalt, kui koordinaadi murdosa on .5
 // see funktsioon annab "terava koordinaadi", kasulik telgede joonistamiseks
@@ -151,12 +183,19 @@ function matemaatilineY(y, lõuend) {
     return -(y - lõuend.niheY - lõuend.height / 2) / lõuend.suum;
 }
 
+
+
+
+// Joonistamise funktsioonid
+
+// Ruudustik, teljed
 function joonistaTaust(l) {
     // ruudustik ja ühikud
 
     l.kontekst.strokeStyle = "lightgrey";
     l.kontekst.lineWidth = 1;
     l.kontekst.font = "20px serif";
+    l.kontekst.fillStyle = "black";
     // mida väiksem suum, seda rohkem jätame ühikuid vahele
     numvahe = Math.max(1, Math.floor(90/l.suum));
 
@@ -221,12 +260,21 @@ function joonistaGraafik(l, funktsioon, värv) {
     l.kontekst.stroke();
 }
 
+// Tekst, mis jääb kindlale kohale paigale
+function joonistaTekst(l, tekst, värv, x, y) {
+    l.kontekst.font = "20px serif";
+    l.kontekst.fillStyle = värv;
+    l.kontekst.fillText(tekst, lõuendiX(x, l), lõuendiY(y, l));
+}
+
 function joonistaTelgedeTähised(l) {
     l.kontekst.font = "20px serif";
-    l.kontekst.fillText("y", lõuendiX(0, l)+10, 20);
+    l.kontekst.fillStyle = "black";
+    l.kontekst.fillText("y", lõuendiX(0, l)-15, 20);
     l.kontekst.fillText("x", l.width-20, lõuendiY(0, l)-10)
 }
 
+// Punktiir ja 1+h tekst kolmandal lõuendil
 function joonistaPunktiirid(l, x, f1, f2) {
     l.kontekst.setLineDash([3, 3]);
     l.kontekst.strokeStyle = "#333333";
@@ -247,6 +295,15 @@ function joonistaPunktiirid(l, x, f1, f2) {
     l.kontekst.fillText("1+h", lõuendiX(x, l), lõuendiY(0, l)+8);
 }
 
+// Väike punkt
+function joonistaPunkt(l, x, y, värv) {
+    l.kontekst.beginPath();
+    l.kontekst.arc(lõuendiX(x, l), lõuendiY(y, l), 4, 0, 2 * Math.PI);
+    l.kontekst.fillStyle = värv;
+    l.kontekst.fill();
+}
+
+// Joonistab täielikult ühe lõuendi ümber
 function joonista(l) {
     // kustuta lõuend
     l.kontekst.clearRect(0, 0, l.width, l.height);
@@ -256,29 +313,49 @@ function joonista(l) {
     switch(l.indeks) {
         case 0:
             joonistaGraafik(l, f, "blue");
+            joonistaTekst(l, "f(x)", "blue", 8, 0.5);
             break;
         case 1:
             joonistaGraafik(l, kolmlnx, "orange");
+            joonistaTekst(l, "3ln(x)", "orange", 4.5, 4);
             joonistaGraafik(l, üksmiinusxruudus, "red");
+            joonistaTekst(l, "1 - x²", "red", 2.2, -3);
             break;
         case 2:
             joonistaGraafik(l, kolmlnx, "orange");
             joonistaGraafik(l, üksmiinusxruudus, "red");
             joonistaPunktiirid(l, 1.1, kolmlnx, üksmiinusxruudus);
+            joonistaPunkt(l, 1.1, 0.286, "orange");
+            joonistaTekst(l, "( 1+h, ??? )", "orange", 1.15, 0.27);
+            joonistaPunkt(l, 1.1, -0.21, "red");
+            joonistaTekst(l, "( 1+h, ??? )", "red", 1.15, -0.22);
             break;
         case 3:
             joonistaGraafik(l, kolmlnx, "orange");
-            joonistaGraafik(l, kolmx, "gray");
+            joonistaTekst(l, "3ln(x)", "orange", 1.15, 0.15);
+            joonistaGraafik(l, k1h, "gray");
+            joonistaTekst(l, "Lineaarne lähendus", "gray", 0.65, 0.25);
             break;
         case 4:
+            joonistaGraafik(l, üksmiinusxruudus, "red");
+            joonistaTekst(l, "1 - x²", "red", 0.7, 0.15);
+            joonistaGraafik(l, k2h, "gray");
+            joonistaTekst(l, "Lineaarne lähendus", "gray", 0.95, 0.25);
+            break;
+        case 5:
             joonistaGraafik(l, f, "blue");
-            // TODO horisontaalne joon
+            joonistaTekst(l, "f(x)", "blue", 8, 0.5);
+            joonistaPunkt(l, 1, -1.5, "blue");
+            joonistaTekst(l, "(1, -1.5)", "blue", 1.6, -1.6);
             break;
     }
 
     joonistaTelgedeTähised(l);
-
 }
+
+
+
+// Nupud ja tagasikutsed
 
 // tuvastab, kui lõuendi suurus muutub (näiteks brauseri akent suurendades)
 // allikas: https://stackoverflow.com/a/73831830
@@ -309,6 +386,7 @@ for (var klass = 0; klass < nupuklassid.length; klass++) {
     }
 }
 
+// "Suurenda!" nupp teise lõuendi all
 var suurendusnupp = document.querySelectorAll("#suurendusnupp")[0];
 suurendusnupp.addEventListener("click", function() {
 
