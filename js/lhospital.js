@@ -246,13 +246,14 @@ function joonistaTaust(l) {
     l.kontekst.stroke();
 }
 
-function joonistaGraafik(l, funktsioon, värv) {
+function joonistaGraafik(l, funktsioon, värv, positiivneMääramispiirkond = false) {
 
     l.kontekst.beginPath();
     // lisame +10, et ümardamise tõttu lõuendi ääres ei jääks joonistamata
+    algus = positiivneMääramispiirkond ? 0 : matemaatilineX(0, l) - 10;
     lõpp = matemaatilineX(l.width, l) + 10;
     // Lisame murdjoone punktid, 0.1 sammude kaupa
-    for (let x = 0; x < lõpp; x += 0.1) {
+    for (let x = algus; x < lõpp; x += 0.1) {
         l.kontekst.lineTo(lõuendiX(x, l), lõuendiY(funktsioon(x), l));
     }
     l.kontekst.strokeStyle = värv;
@@ -312,17 +313,17 @@ function joonista(l) {
 
     switch(l.indeks) {
         case 0:
-            joonistaGraafik(l, f, "blue");
+            joonistaGraafik(l, f, "blue", true);
             joonistaTekst(l, "f(x)", "blue", 8, 0.5);
             break;
         case 1:
-            joonistaGraafik(l, kolmlnx, "orange");
+            joonistaGraafik(l, kolmlnx, "orange", true);
             joonistaTekst(l, "3ln(x)", "orange", 4.5, 4);
             joonistaGraafik(l, üksmiinusxruudus, "red");
             joonistaTekst(l, "1 - x²", "red", 2.2, -3);
             break;
         case 2:
-            joonistaGraafik(l, kolmlnx, "orange");
+            joonistaGraafik(l, kolmlnx, "orange", true);
             joonistaGraafik(l, üksmiinusxruudus, "red");
             joonistaPunktiirid(l, 1.1, kolmlnx, üksmiinusxruudus);
             joonistaPunkt(l, 1.1, 0.286, "orange");
@@ -331,7 +332,7 @@ function joonista(l) {
             joonistaTekst(l, "( 1+h, ??? )", "red", 1.15, -0.22);
             break;
         case 3:
-            joonistaGraafik(l, kolmlnx, "orange");
+            joonistaGraafik(l, kolmlnx, "orange", true);
             joonistaTekst(l, "3ln(x)", "orange", 1.15, 0.15);
             joonistaGraafik(l, k1h, "gray");
             joonistaTekst(l, "Lineaarne lähendus", "gray", 0.65, 0.25);
@@ -343,7 +344,7 @@ function joonista(l) {
             joonistaTekst(l, "Lineaarne lähendus", "gray", 0.95, 0.25);
             break;
         case 5:
-            joonistaGraafik(l, f, "blue");
+            joonistaGraafik(l, f, "blue", true);
             joonistaTekst(l, "f(x)", "blue", 8, 0.5);
             joonistaPunkt(l, 1, -1.5, "blue");
             joonistaTekst(l, "(1, -1.5)", "blue", 1.6, -1.6);

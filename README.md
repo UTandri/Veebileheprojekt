@@ -9,15 +9,31 @@ Veebileht on mõeldud õppematerjalina, mis sisaldab peale teoreetilise info ka 
 Veebileht koosneb kahest alamlehest.
 
 ### 1. Riemanni summa
-* Seletus Riemanni summast
-*
-### 2. L'hospitali reegel
-* Seletus L'Hospitali reeglist
-*
+
+Selgitab Riemanni summat ja illustreerib seda interaktiivsete graafikuga.
+
+### 2. L'Hospitali reegel
+
+Näitab graafikute ja valemite abil, kuidas L'Hospitali reegel on tuletatud.
+
+## Tiimiliikmed
+
+* Andri Kõrgesaar
+* Erik Julius Lindgren
+* Huko Orro
+
+## Tiimisisene tööjaotus
+
+* Huko: Veebilehe struktuuri, disaini ja index arendamine
+* Erik: L'Hospitali alamlehe koostamine ja arendamine.
+* Andri: Riemanni alamlehe koostamine ja arendamine.
 
 ---
 ## Kasutatud teegid
-Plotly - graafikute kuvamiseks \
-Mathjax - matemaatiliste tähistuse kuvamiseks
+* Plotly - graafikute kuvamiseks \
+* Mathjax - matemaatiliste tähistuse kuvamiseks
 ***
 ## Kasutatud allikad
+* Hiire tagasikutsed, mis teevad JavaScript lõuendi lohistatavaks: https://stackoverflow.com/a/15037102
+* Lõuendi suuruse muutuse tuvastamine https://stackoverflow.com/a/73831830
+
