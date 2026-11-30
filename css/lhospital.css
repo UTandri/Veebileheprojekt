@@ -1,5 +1,27 @@
 body {
     margin: 40px;
+    max-width: 960px;
+    margin-left: auto;
+    margin-right: auto;
+    padding: 0 24px 60px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.65;
+    color: #1e293b;
+    background-color: #f8fafc;
+}
+
+body::before {
+    display: none !important;
+}
+
+h1, h2 {
+    color: #3f5f14;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 16px;
 }
 
 math {
@@ -10,30 +32,70 @@ math {
     math-style: normal;
 }
 
+/* Hoiab pikemad valemikastid ja murrujooned kontrolli all */
 .blockmath {
-    display: block;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    margin: 18px 0;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.9);
+    border-left: 4px solid #6b8e23;
+    border-radius: 8px;
+}
+
+.blockmath mfrac {
+    width: auto;
 }
 
 .inlinemath {
-    display: inline;
+    display: inline-flex;
+    align-items: center;
+    vertical-align: middle;
     math-style: compact;
 }
 
 canvas {
     display: block;
-    margin: 0 auto;
+    margin: 16px auto 8px;
     width: 100%;
     aspect-ratio: 1280 / 500;
     border-radius: 10px;
     border: 1px solid;
     border-color: gray;
+    background: #ffffff;
+}
+
+.suumisisse,
+.suumivälja,
+.lähtestavaade,
+#suurendusnupp {
+    padding: 6px 12px;
+    margin: 4px 6px 12px 0;
+    border: 1px solid #6b8e23;
+    border-radius: 6px;
+    background-color: #ffffff;
+    color: #3f5f14;
+    font-size: 0.95rem;
+    cursor: pointer;
+}
+
+.suumisisse:hover,
+.suumivälja:hover,
+.lähtestavaade:hover,
+#suurendusnupp:hover {
+    background-color: #6b8e23;
+    color: #ffffff;
 }
 
 #suurendusnupp {
-    display: inline;
+    display: inline-block;
+    margin: 0 4px;
 }
 
 p {
     margin-bottom: 1em;
     margin-top: 1em;
+    font-size: 1.05rem;
 }
