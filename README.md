@@ -24,13 +24,13 @@ Näitab graafikute ja valemite abil, kuidas L'Hospitali reegel on tuletatud.
 
 ## Tiimisisene tööjaotus
 
-* Huko: Veebilehe struktuuri, disaini ja index arendamine
+* Huko: Veebilehe struktuuri, disaini ja pealehe arendamine
 * Erik: L'Hospitali alamlehe koostamine ja arendamine.
 * Andri: Riemanni alamlehe koostamine ja arendamine.
 
 ---
 ## Kasutatud teegid
-* Plotly - graafikute kuvamiseks \
+* Plotly - graafikute kuvamiseks
 * Mathjax - matemaatiliste tähistuse kuvamiseks
 ***
 ## Kasutatud allikad
