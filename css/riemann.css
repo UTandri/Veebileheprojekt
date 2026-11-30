@@ -1,54 +1,108 @@
-p {
-  width: 70%;
-  text-align: justify;
-  font-size: 20px;
-}
+/* Riemanni summa lehe stiilid */
 
 body {
-  margin-left: 40px;
-  margin: 40px !important;
+    max-width: 960px;
+    margin: 36px auto;
+    padding: 0 24px 60px;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+    line-height: 1.65;
+    color: #1e293b;
+    background-color: #f8fafc;
+}
+
+h1, h2 {
+    color: #3f5f14;
+    line-height: 1.25;
+}
+
+h1 {
+    font-size: 2rem;
+    margin-bottom: 16px;
+}
+
+h2 {
+    font-size: 1.4rem;
+    margin-top: 28px;
+    margin-bottom: 12px;
+}
+
+p {
+    font-size: 1.05rem;
+    margin: 12px 0;
+}
+
+.vasakule {
+    text-align: left;
+}
+
+.formula-container {
+    margin: 16px 0;
+    padding: 12px 16px;
+    background: rgba(255, 255, 255, 0.85);
+    border-left: 4px solid #6b8e23;
+    border-radius: 8px;
+    overflow-x: auto;
 }
 
 .formula-container mjx-container[display="true"] {
     text-align: left !important;
 }
 
+#myCanvas {
+    display: block;
+    max-width: 100%;
+    height: auto;
+    margin: 24px auto;
+    background: #ffffff;
+    border-radius: 12px;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.08);
+}
+
 .slidecontainer {
-  width: 100%;
+    width: 100%;
+    max-width: 640px;
+    margin: 20px auto;
+    padding: 16px 20px;
+    background: rgba(255, 255, 255, 0.88);
+    border-radius: 12px;
+    box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
 }
 
 .slider {
-  -webkit-appearance: none;
-  width: 100%;
-  height: 25px;
-  background: #d3d3d3;
-  outline: none;
-  opacity: 0.7;
-  -webkit-transition: .2s;
-  transition: opacity .2s;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 100%;
+    height: 25px;
+    background: #d3d3d3;
+    outline: none;
+    opacity: 0.7;
+    -webkit-transition: .2s;
+    transition: opacity .2s;
+    border-radius: 999px;
 }
 
 .slider:hover {
-  opacity: 1;
+    opacity: 1;
 }
 
 .slider::-webkit-slider-thumb {
-  -webkit-appearance: none;
-  appearance: none;
-  width: 25px;
-  height: 25px;
-  background: #04AA6D;
-  cursor: pointer;
+    -webkit-appearance: none;
+    appearance: none;
+    width: 25px;
+    height: 25px;
+    background: #04AA6D;
+    cursor: pointer;
+    border-radius: 50%;
 }
 
 .slider::-moz-range-thumb {
-  width: 25px;
-  height: 25px;
-  background: #04AA6D;
-  cursor: pointer;
+    width: 25px;
+    height: 25px;
+    background: #04AA6D;
+    cursor: pointer;
+    border-radius: 50%;
+    border: none;
 }
-
-#myCanvas {
-  width: 100%;
-  height: auto;
+body::before {
+    display: none !important;
 }
